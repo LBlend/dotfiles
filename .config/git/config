@@ -10,7 +10,7 @@
 	autoSetupRemote = true
 
 #[includeIf "gitdir:~/Documents/code/neuf/"]
-#  path = .gitconfig.professional
+#  path = config.professional
 
 #[includeIf "gitdir:~/Documents/code/work/"]
-#  path = .gitconfig.professional
+#  path = config.professional
