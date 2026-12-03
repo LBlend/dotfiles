@@ -1,7 +1,10 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
-export ZSH="$HOME/.oh-my-zsh"
+# Environment variables live in ~/.zshenv (so GUI apps get them too).
+
+export ZSH="$XDG_DATA_HOME/oh-my-zsh"
+ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
 
 ZSH_THEME="xiong-chiamiov-plus"
 
@@ -14,57 +17,25 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-### Env / home cleanup ###
-# Default programs
-export BROWSER=librewolf
-export TERMINAL=kitty
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='nvim'
-  export VISUAL='nvim'
-else
-  export EDITOR='vim'
-  export VISUAL='vim'
-fi
-export MANPAGER='nvim +Man!'
-# Home cleanup
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_CACHE_HOME="$HOME/.cache"
-export XDG_STATE_HOME="$HOME/.local/state"
-export CARGO_HOME="$XDG_DATA_HOME"/cargo
-export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
-export DISCORD_USER_DATA_DIR="${XDG_DATA_HOME}"
-export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
-export FFMPEG_DATADIR="$XDG_CONFIG_HOME"/ffmpeg
-export GNUPGHOME="$XDG_DATA_HOME"/gnupg
+# GPG needs the current terminal, so this one stays here, not in ~/.zshenv
 export GPG_TTY=$(tty)
-export GOPATH="$XDG_DATA_HOME"/go
-export GOMODCACHE="$XDG_CACHE_HOME"/go/mod
-export NUGET_PACKAGES="$XDG_CACHE_HOME"/NuGetPackages
-#export RIPGREP_CONFIG_PATH=$XDG_CONFIG_HOME/ripgrep/config
-export RUFF_CACHE_DIR=$XDG_CACHE_HOME/ruff
-export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
-export STARSHIP_CONFIG="$XDG_CONFIG_HOME"/starship.toml
-export STARSHIP_CACHE="$XDG_CACHE_HOME"/starship
-export WAKATIME_HOME="$XDG_CONFIG_HOME/wakatime"
 
 # Set-up icons for files/folders in terminal
-alias ls='eza -a --icons'
-alias lt='eza -a --tree --level=1 --icons'
+alias ls='eza -a --icons auto'
+alias lt='eza -a --tree --level=1 --icons auto'
 ### Aliases ###
 # Git
 alias ga="git add ."
 alias gc="git commit -m"
 alias gp="git push"
-alias gs="git status"
 # Wireguard
-alias vpnon="wg-quick up wg0"
-alias vpnoff="wg-quick down wg0"
+alias vpnon="sudo wg-quick up $HOME/.config/wireguard/peer_misc.conf"
+alias vpnoff="sudo wg-quick down $HOME/.config/wireguard/peer_misc.conf"
 # Navigation
 alias dl="cd ~/Downloads"
 alias d="cd ~/Documents"
 # Misc
-alias ll="eza -lahg --git --group-directories-first -F"
+alias ll="eza -lahg --git --group-directories-first -F --icons auto"
 alias open="xdg-open"
 alias grep="rg --color=auto"
 alias find="fd"
@@ -75,6 +46,7 @@ alias ff="fastfetch"
 alias ydl="yt-dlp --all-subs --embed-subs --embed-thumbnail --embed-chapters --sponsorblock-remove all"
 alias gdl="gallery-dl --cookies-from-browser firefox"
 alias mirrorphone="scrcpy --video-codec=h265 -m1920 --max-fps=60 --no-audio -K"
+alias i2ptun="ssh -fTNL 4444:127.0.0.1:4444 -L 7070:127.0.0.1:7070 bertil"
 
 # Set-up FZF key bindings (CTRL R for fuzzy history finder)
 source <(fzf --zsh)
@@ -83,6 +55,41 @@ HISTFILE="$XDG_STATE_HOME"/zsh/history
 HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory
+setopt BANG_HIST
+setopt HIST_FIND_NO_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+
+bindkey ' ' magic-space
+
+chpwd() {
+  ll
+}
+
+# Redirect stderr to /dev/null
+alias -g NE='2>/dev/null'
+
+# Redirect stdout to /dev/null
+alias -g NO='>/dev/null'
+
+# Redirect both stdout and stderr to /dev/null
+alias -g NUL='>/dev/null 2>&1'
+
+autoload -Uz zmv
+
+# Copy current command buffer to clipboard (Wayland)
+function copy-buffer-to-clipboard() {
+  echo -n "$BUFFER" | wl-copy
+  zle -M "Copied to clipboard"
+}
+zle -N copy-buffer-to-clipboard
+bindkey '^X^C' copy-buffer-to-clipboard
+
+bindkey -s '^Xgc' 'git commit -m ""\C-b'
 
 ### Load Programs ###
 eval "$(zoxide init --cmd cd zsh)"
@@ -93,7 +100,7 @@ function restart-gpg() {
     # Remove any existing lock files
     local gnupg_dir="${GNUPGHOME:-$HOME/.gnupg}"
     if [ -d "$gnupg_dir" ]; then
-        find "$gnupg_dir" -name "*.lock" -delete 2>/dev/null
+        command find "$gnupg_dir" -name "*.lock" -delete 2>/dev/null
         rm -f "$gnupg_dir"/public-keys.d/pubring.db.lock 2>/dev/null
         echo "🗑️  Removed lock files"
     fi
@@ -111,6 +118,9 @@ function restart-gpg() {
     fi
 }
 
-export NVM_DIR="$XDG_CONFIG_HOME"/nvm
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# nvm (NVM_DIR is set in ~/.zshenv)
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+# pyenv (PYENV_ROOT is set in ~/.zshenv)
+eval "$(pyenv init - zsh)"
