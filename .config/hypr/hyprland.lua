@@ -1,0 +1,13 @@
+-- Hyprland Lua configuration.
+require("configs.Settings")
+require("configs.Keybinds")
+require("UserConfigs.Startup_Apps")
+require("UserConfigs.ENVariables")
+require("UserConfigs.Monitors")
+require("UserConfigs.Laptops")
+require("UserConfigs.LaptopDisplay")
+require("UserConfigs.WindowRules")
+require("UserConfigs.UserDecorAnimations")
+require("UserConfigs.UserKeybinds")
+require("UserConfigs.UserSettings")
+require("UserConfigs.WorkspaceRules")

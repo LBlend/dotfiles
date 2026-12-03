@@ -1,1 +1,10 @@
 watch_later/
+
+# JaKooLit installer markers
+.config/hypr/.initial_startup_done
+.config/hypr/v2.3.7
+.config/hypr/wallpaper_effects/
+
+# Machine-specific / private
+.config/gtk-3.0/bookmarks
+.config/gtk-3.0/servers

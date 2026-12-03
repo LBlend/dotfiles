@@ -1,0 +1,1 @@
+-- Laptop display rules are generated dynamically when enabled.
