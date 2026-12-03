@@ -1,0 +1,41 @@
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  "$HOME/.config/waybar/ModulesGroups"
+  ],
+"output": ["DP-3", "HDMI-A-1"],
+"layer": "top",
+"exclusive": true,
+"passthrough": false,
+"position": "top",
+"spacing": 3,
+"fixed-center": true,
+"ipc": true,
+"margin-top": 3,
+"margin-left": 8,
+"margin-right": 8,
+
+"modules-left": [
+	"hyprland/workspaces#kanji",
+	"mpris"
+],
+
+"modules-center": [
+	"clock",
+	"custom/separator#blank_2",
+  "hyprland/window",
+	"custom/separator#blank_2",
+	"custom/weather"
+	],
+
+"modules-right": [
+  "idle_inhibitor",
+  "memory",
+	"group/audio",
+	"tray",
+	"custom/swaync",
+	"group/status"
+	]
+}
