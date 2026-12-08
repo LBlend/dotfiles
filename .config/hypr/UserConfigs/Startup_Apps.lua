@@ -25,7 +25,7 @@ local commands = {
 	"xwaylandvideobridge",
 	"streamcontroller -b &",
 	"com.core447.StreamController &",
-	"pika-backup &",
+	"pika-backup-monitor &",
 	"com.github.wwmm.easyeffects --gapplication-service &",
 	"sleep 60 && rm -f ~/.config/obs-studio/.sentinel/run_* && obs --startreplaybuffer --minimize-to-tray",
 }
