@@ -6,19 +6,19 @@
 }
 {
     "label" : "reboot",
-    "action" : "systemctl reboot",
+    "action" : "$HOME/.config/hypr/UserScripts/GracefulPower.sh reboot",
     "text" : "Reboot",
     "keybind" : "r"
 }
 {
     "label" : "shutdown",
-    "action" : "systemctl poweroff",
+    "action" : "$HOME/.config/hypr/UserScripts/GracefulPower.sh poweroff",
     "text" : "Shutdown",
     "keybind" : "s"
 }
 {
     "label" : "logout",
-    "action" : "loginctl kill-session $XDG_SESSION_ID",
+    "action" : "$HOME/.config/hypr/UserScripts/GracefulPower.sh logout",
     "text" : "Logout",
     "keybind" : "e"
 }

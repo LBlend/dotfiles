@@ -27,7 +27,7 @@ local commands = {
 	"com.core447.StreamController &",
 	"pika-backup &",
 	"com.github.wwmm.easyeffects --gapplication-service &",
-	"sleep 60 && obs --startreplaybuffer --minimize-to-tray",
+	"sleep 60 && rm -f ~/.config/obs-studio/.sentinel/run_* && obs --startreplaybuffer --minimize-to-tray",
 }
 hl.on("hyprland.start", function()
 	for _, command in ipairs(commands) do
